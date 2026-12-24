@@ -277,3 +277,11 @@ CSV-backed API/frontend workflows to SQLAlchemy remain in progress.
 Current local verification: 39 backend tests passed; the frontend production build succeeded. The screenshot was captured from a local dashboard connected to the Flask API using the generated synthetic dataset and testing configuration. The operational endpoints are CSV-backed; this is not a production database deployment.
 
 ![Project preview](docs/demo.webp)
+
+## Static recruiter demo and live mode
+
+A production frontend build without `VITE_API_BASE_URL` now displays a clearly labeled, read-only synthetic snapshot generated directly from the existing Flask API. No live database or customer data is implied. The demo supports searchable/paginated data tables and a CSV download. To run the normal REST API mode, configure `VITE_API_BASE_URL` for the backend; local development defaults to localhost:5000/api. Regenerate the static snapshot from the repository root using `python -m scripts.export_frontend_demo`.
+
+Verified locally: both build modes rendered real data, table search and pagination worked, CSV downloaded, and the mobile layout had no horizontal overflow.
+
+![Synthetic recruiter demo](docs/static-demo.webp)

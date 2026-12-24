@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import KpiChart from '../components/KpiChart';
 import StatCard from '../components/StatCard';
 import DataTable from '../components/DataTable';
-import { fetchDashboardExport, fetchDashboardSummary, fetchForecasts, fetchInventory, fetchShortages, fetchSuppliers, readApiError } from '../services/api';
+import { fetchDashboardExport, fetchDashboardSummary, fetchForecasts, fetchInventory, fetchShortages, fetchSuppliers, readApiError, isDemoMode } from '../services/api';
 
 export default function DashboardPage() {
   const [summary, setSummary] = useState({});
@@ -28,9 +28,9 @@ export default function DashboardPage() {
       ]);
 
       setSummary(summaryResponse.data || {});
-      setInventory(Array.isArray(inventoryResponse.data) ? inventoryResponse.data.slice(0, 6) : []);
-      setSuppliers(Array.isArray(supplierResponse.data) ? supplierResponse.data.slice(0, 6) : []);
-      setForecasts(Array.isArray(forecastResponse.data) ? forecastResponse.data.slice(0, 6) : []);
+      setInventory(Array.isArray(inventoryResponse.data) ? inventoryResponse.data : []);
+      setSuppliers(Array.isArray(supplierResponse.data) ? supplierResponse.data : []);
+      setForecasts(Array.isArray(forecastResponse.data) ? forecastResponse.data : []);
       setShortages(Array.isArray(shortageResponse.data) ? shortageResponse.data : []);
     } catch (error) {
       setErrorMessage(readApiError(error));
@@ -100,15 +100,22 @@ export default function DashboardPage() {
 
   return (
     <div className="container py-4">
-      <div className="d-flex align-items-center justify-content-between mb-4">
+      <div className="dashboard-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
-          <p className="text-uppercase small text-primary mb-1">Operations overview</p>
+          <p className="text-uppercase small text-primary mb-1">Supply chain intelligence</p>
           <h2 className="mb-0">Demand & inventory dashboard</h2>
         </div>
         <div className="d-flex gap-2">
           <button className="btn btn-outline-secondary" onClick={loadData} type="button">Refresh data</button>
           <button className="btn btn-primary" onClick={handleExport} type="button">Export CSV</button>
         </div>
+      </div>
+
+      <div className={`mode-banner ${isDemoMode ? 'demo' : 'live'}`} role="status">
+        <strong>{isDemoMode ? 'Synthetic demo · read-only' : 'Live API mode'}</strong>
+        <span>{isDemoMode
+          ? 'This recruiter preview uses reproducible example data from the Python API. No production database is connected.'
+          : 'Data is requested from the configured Flask REST API.'}</span>
       </div>
 
       {errorMessage ? (

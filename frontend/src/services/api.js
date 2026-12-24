@@ -1,9 +1,12 @@
 import axios from 'axios';
+import demoSnapshot from '../data/demo-snapshot.js';
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
-  timeout: 10000,
-});
+const configuredBase = String(import.meta.env.VITE_API_BASE_URL || '').trim();
+// Development remains live by default. Production builds without explicit
+// backend configuration intentionally use the deterministic synthetic snapshot.
+export const isDemoMode = !configuredBase && !import.meta.env.DEV;
+const baseURL = configuredBase || 'http://localhost:5000/api';
+const api = axios.create({ baseURL, timeout: 10000 });
 
 api.interceptors.response.use(
   (response) => response,
@@ -18,13 +21,16 @@ export const readApiError = (error) => {
   return error.message || 'Unable to load the dashboard data.';
 };
 
-export const fetchDashboardSummary = () => api.get('/dashboard/summary');
-export const fetchDashboardExport = () => api.get('/dashboard/export', { responseType: 'blob' });
-export const fetchInventory = () => api.get('/inventory');
-export const fetchSuppliers = () => api.get('/suppliers');
-export const fetchForecasts = () => api.get('/forecasts');
-export const fetchPurchaseOrders = () => api.get('/purchase-orders');
-export const fetchShortages = () => api.get('/shortages');
-export const fetchMitigation = () => api.get('/mitigation');
+const read = (endpoint, field, options) =>
+  isDemoMode ? Promise.resolve({ data: demoSnapshot[field] }) : api.get(endpoint, options);
+
+export const fetchDashboardSummary = () => read('/dashboard/summary', 'summary');
+export const fetchDashboardExport = () => read('/dashboard/export', 'dashboardExport', { responseType: 'blob' });
+export const fetchInventory = () => read('/inventory', 'inventory');
+export const fetchSuppliers = () => read('/suppliers', 'suppliers');
+export const fetchForecasts = () => read('/forecasts', 'forecasts');
+export const fetchPurchaseOrders = () => read('/purchase-orders', 'purchaseOrders');
+export const fetchShortages = () => read('/shortages', 'shortages');
+export const fetchMitigation = () => read('/mitigation', 'mitigation');
 
 export default api;
