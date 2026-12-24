@@ -271,3 +271,9 @@ This verifies the expected project files exist and runs the backend test suite p
 MySQL connectivity, the initial schema migration, and the database health check
 are complete and verified. Database seeding and migration of the existing
 CSV-backed API/frontend workflows to SQLAlchemy remain in progress.
+
+## Portfolio preview
+
+Current local verification: 39 backend tests passed; the frontend production build succeeded. The screenshot was captured from a local dashboard connected to the Flask API using the generated synthetic dataset and testing configuration. The operational endpoints are CSV-backed; this is not a production database deployment.
+
+![Project preview](docs/demo.webp)
