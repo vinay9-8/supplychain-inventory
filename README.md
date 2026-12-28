@@ -1,10 +1,24 @@
-# supply-chain-inventory-optimization
+# Supply Chain Inventory Optimization
 
-AI-powered supply chain demand forecasting, inventory optimization, and shortage mitigation system.
+A Flask + React prototype for demand forecasting, inventory projection, and shortage mitigation.
+
+## [Explore the live demo](https://supplychain-inventory.vercel.app/)
+
+Explore projected stock shortages in a read-only dashboard using synthetic data. Search the inventory table, compare locations and suppliers, or download the inventory CSV. The hosted preview contains 25 SKUs, 5 locations, 10 suppliers and 115 projected shortages. No production database or customer data is connected; the Flask API runs separately in local development.
+
+![Synthetic recruiter demo](docs/static-demo.webp)
+
+### Project highlights
+
+- Deterministic synthetic data and demand forecasts with error evaluation.
+- Inventory risk, supplier ranking and mitigation recommendations.
+- Flask REST endpoints, a searchable React dashboard and CSV exports.
+- Local MySQL schema and migration; operational prototype endpoints remain CSV-backed.
+- 39 backend tests passed and frontend production build verified.
 
 ## Repository status
 
-Phase 1 has been completed: the repository was inspected, the development toolchain was confirmed, the folder structure was created, and the project foundation was established.
+The core prototype, synthetic-data dashboard, REST API and local deployment workflow are implemented and verified. The phase notes below preserve the development history. Production database integration of the operational endpoints remains in progress.
 
 ## Environment validation
 
